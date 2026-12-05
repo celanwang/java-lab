@@ -11,12 +11,14 @@ public class NestedClassDemo {
             completedCount++;
         }
 
+        // 每个 Progress 都绑定到创建它的任务板，读取其实时状态。
         final class Progress {
             String describe() {
                 return TaskBoard.this.name + ": " + completedCount + " complete";
             }
         }
 
+        // 格式化只依赖传入的数量，无需绑定任务板实例。
         static final class SummaryFormatter {
             String format(int total) {
                 return "Total complete: " + total;
@@ -31,6 +33,7 @@ public class NestedClassDemo {
 
         System.out.println(progress.describe());
 
+        // 匿名类捕获未被重新赋值的 board 引用，并通过它修改任务板。
         Runnable completion = new Runnable() {
             @Override
             public void run() {

@@ -3,6 +3,7 @@ public class TaskOopDemo {
 
     static final class Task {
         private final String title;
+        // 通过领取和完成操作改变状态，状态字段由 Task 自己维护。
         private Status status = Status.TODO;
 
         Task(String title) {
@@ -25,6 +26,7 @@ public class TaskOopDemo {
         }
 
         private void transition(Status expected, Status next) {
+            // 当前状态不符合预期时直接拒绝，保留原状态。
             if (status != expected) {
                 throw new IllegalStateException("Current status: " + status);
             }
@@ -51,6 +53,7 @@ public class TaskOopDemo {
     }
 
     static final class TaskService {
+        // 服务依赖通知接口，调用方可替换具体实现。
         private final Notifier notifier;
 
         TaskService(Notifier notifier) {
@@ -58,6 +61,7 @@ public class TaskOopDemo {
         }
 
         void finish(Task task) {
+            // 完成失败会先抛出异常，因此不会发送通知。
             task.complete();
             notifier.completed(task.title());
         }
